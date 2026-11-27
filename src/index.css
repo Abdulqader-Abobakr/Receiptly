@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #effcf8;
+  --color-brand-100: #d8f5ec;
+  --color-brand-200: #b3eada;
+  --color-brand-300: #7fd8c2;
+  --color-brand-400: #49bea4;
+  --color-brand-500: #26a28a;
+  --color-brand-600: #188371;
+  --color-brand-700: #16695d;
+  --color-brand-800: #16544c;
+  --color-brand-900: #154640;
+  --color-brand-950: #072825;
+
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", "Tajawal", "Inter", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--font-sans);
+  }
+  html[lang='en'] body {
+    font-family: var(--font-en);
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/60 ring-offset-1 ring-offset-white dark:ring-offset-slate-900;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    @apply cursor-pointer opacity-60 dark:invert;
+  }
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900;
+}
+.input {
+  @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs transition
+    placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25
+    disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:hover:border-slate-600 dark:disabled:bg-slate-800;
+}
+.input-error {
+  @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/25 dark:border-rose-500/70;
+}
+.label {
+  @apply mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400;
+}
+.table-th {
+  @apply whitespace-nowrap px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+}
+.table-td {
+  @apply whitespace-nowrap px-4 py-3 text-sm;
+}
+
+/* Hide number spinners for a cleaner, precise input experience */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Print: only the dedicated print root is visible */
+#receiptly-print-root {
+  display: none;
+}
+@media print {
+  body > *:not(#receiptly-print-root) {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  #receiptly-print-root {
+    display: block !important;
+  }
+  #receiptly-print-root [data-pdf-row] {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
